@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Order Successful</title>
+
+<style>
+
+body{
+
+    margin:0;
+    font-family:Arial,sans-serif;
+
+    background-image:url("images/orderbg.jpg");
+    background-size:cover;
+    background-position:center;
+
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+
+
+.success-box{
+
+    background:white;
+
+    width:450px;
+
+    padding:40px;
+
+    text-align:center;
+
+    border-radius:20px;
+
+    box-shadow:0px 5px 20px black;
+
+}
+
+
+.success-box h1{
+
+    color:green;
+
+    font-size:40px;
+
+}
+
+
+.success-box p{
+
+    font-size:20px;
+
+    color:#333;
+
+    margin:20px;
+
+}
+
+
+.order-icon{
+
+    font-size:70px;
+
+}
+
+
+
+button{
+
+    background:#ff8c00;
+
+    color:white;
+
+    border:none;
+
+    padding:15px 30px;
+
+    font-size:18px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+}
+
+
+button:hover{
+
+    background:red;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="success-box">
+
+
+<div class="order-icon">
+🍔
+</div>
+
+
+<h1>
+Order Placed!
+</h1>
+
+
+<p>
+Your order has been placed successfully.
+</p>
+
+
+<p>
+Thank you for ordering from Food App ❤️
+</p>
+
+
+<p>
+Your food will be delivered soon 🚚
+</p>
+
+
+<button onclick="goHome()">
+Back To Home
+</button>
+
+
+</div>
+
+
+
+<script>
+
+
+function goHome(){
+
+window.location.href="index.html";
+
+}
+
+
+// Clear cart after successful order
+
+localStorage.removeItem("cart");
+
+
+</script>
+
+
+
+</body>
+
+</html>

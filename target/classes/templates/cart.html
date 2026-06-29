@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Cart</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background-image:url("images/cartbg.jpg");
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+
+/* Navigation */
+
+.navbar{
+
+    height:75px;
+    background:#ff8c00;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 50px;
+
+}
+
+
+.logo{
+
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+
+}
+
+
+.nav-links{
+
+    display:flex;
+    gap:40px;
+
+}
+
+
+.nav-links a{
+
+    color:white;
+    text-decoration:none;
+    font-size:22px;
+    font-weight:bold;
+
+}
+
+
+.nav-links a:hover{
+
+    color:black;
+
+}
+
+
+
+/* Heading */
+
+.header{
+
+    text-align:center;
+    color:white;
+    font-size:40px;
+    font-weight:bold;
+    padding:25px;
+
+}
+
+
+
+/* Cart Items */
+
+.cart-container{
+
+    width:80%;
+    margin:auto;
+
+}
+
+
+.cart-item{
+
+    background:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:15px;
+    margin:20px;
+
+    border-radius:15px;
+
+    box-shadow:0px 5px 15px black;
+
+}
+
+
+
+.cart-item img{
+
+    width:120px;
+    height:100px;
+    object-fit:cover;
+    border-radius:10px;
+
+}
+
+
+
+.item-name{
+
+    color:#d35400;
+    font-size:22px;
+    font-weight:bold;
+
+}
+
+
+
+.price{
+
+    font-size:20px;
+    font-weight:bold;
+
+}
+
+
+
+.remove{
+
+    background:red;
+    color:white;
+    border:none;
+
+    padding:10px 15px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+}
+
+
+
+
+/* Total Box */
+
+.total{
+
+    background:white;
+
+    width:300px;
+
+    margin:30px auto;
+
+    text-align:center;
+
+    padding:20px;
+
+    border-radius:15px;
+
+    box-shadow:0px 5px 15px black;
+
+}
+
+
+
+.checkout{
+
+    background:#ff8c00;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 25px;
+
+    font-size:18px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="navbar">
+
+
+<div class="logo">
+🛒 Food App
+</div>
+
+
+<div class="nav-links">
+
+<a href="index.html">🏠 Home</a>
+
+<a href="menu.html">🍴 Menu</a>
+
+<a href="cart.html">🛒 Cart</a>
+
+</div>
+
+
+</div>
+
+
+
+
+<div class="header">
+
+Your Cart
+
+</div>
+
+
+
+
+
+<div class="cart-container" id="cartItems">
+
+
+</div>
+
+
+
+
+
+<div class="total">
+
+
+<h2 id="totalPrice">
+
+Total : ₹0
+
+</h2>
+
+
+<button class="checkout" onclick="checkout()">
+
+Proceed To Checkout
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+<script>
+
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+
+let cartItems = document.getElementById("cartItems");
+
+
+let total = 0;
+
+
+
+if(cart.length == 0)
+{
+
+cartItems.innerHTML =
+"<h2 style='color:white;text-align:center;'>Your Cart is Empty</h2>";
+
+}
+
+
+
+cart.forEach((item,index)=>{
+
+
+total += Number(item.price);
+
+
+
+cartItems.innerHTML += `
+
+
+<div class="cart-item">
+
+
+<img src="${item.image}">
+
+
+<div class="item-name">
+
+${item.name}
+
+</div>
+
+
+
+<div class="price">
+
+₹${item.price}
+
+</div>
+
+
+
+<button class="remove" onclick="removeItem(${index})">
+
+Remove
+
+</button>
+
+
+
+</div>
+
+
+`;
+
+});
+
+
+
+document.getElementById("totalPrice").innerHTML =
+"Total : ₹" + total;
+
+
+
+
+
+function removeItem(index)
+{
+
+cart.splice(index,1);
+
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+
+location.reload();
+
+}
+
+
+
+
+function checkout()
+{
+
+if(cart.length==0)
+{
+
+alert("Your cart is empty");
+
+}
+
+else
+{
+
+window.location.href="checkout.html";
+
+}
+
+}
+
+</script>
+
+
+</body>
+</html>

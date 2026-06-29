@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Food Delivery App</title>
+</head>
+<body>
+
+<h1>Food Delivery App</h1>
+<button onclick="orderFood()">Order Food</button>
+
+<script>
+function orderFood() {
+  fetch("http://localhost:8080/order", {
+    method: "POST"
+  })
+  .then(res => res.text())
+  .then(data => alert(data))
+  .catch(err => alert("Backend not running!"));
+}
+</script>
+
+</body>
+</html>

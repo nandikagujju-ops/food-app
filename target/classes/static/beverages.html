@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Beverages</title>
+
+<style>
+
+body {
+    margin:0;
+    font-family:Arial,sans-serif;
+    background-image:url("images/beverages.jpg");
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+
+.navbar{
+
+    height:75px;
+    background:#ff8c00;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 50px;
+
+}
+
+
+.logo{
+
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+
+}
+
+
+.nav-links{
+
+    display:flex;
+    gap:40px;
+
+}
+
+
+.nav-links a{
+
+    color:white;
+    text-decoration:none;
+    font-size:22px;
+    font-weight:bold;
+
+}
+
+
+.nav-links a:hover{
+
+    color:black;
+
+}
+
+
+.header {
+
+    text-align:center;
+    color:white;
+    font-size:40px;
+    font-weight:bold;
+    padding:25px;
+
+}
+
+
+
+.menu-container {
+
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:20px;
+    padding:30px;
+
+}
+
+
+
+.card {
+
+    background:white;
+    border-radius:15px;
+    text-align:center;
+    overflow:hidden;
+    box-shadow:0px 5px 15px black;
+
+}
+
+
+.card img {
+
+    width:100%;
+    height:150px;
+    object-fit:cover;
+
+}
+
+
+.card h2 {
+
+    color:#d35400;
+    font-size:20px;
+
+}
+
+
+.card p {
+
+    font-size:18px;
+    font-weight:bold;
+
+}
+
+
+button {
+
+    background:#e67e22;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:8px;
+    margin-bottom:15px;
+    cursor:pointer;
+
+}
+
+</style>
+
+
+<script>
+
+function addToCart(name,price,image)
+{
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+
+cart.push({
+
+name:name,
+price:price,
+image:image
+
+});
+
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+
+alert(name+" added to cart");
+
+}
+
+</script>
+
+
+</head>
+
+
+<body>
+
+
+<div class="navbar">
+
+<div class="logo">
+🥤 Food App
+</div>
+
+
+<div class="nav-links">
+
+<a href="index.html">🏠 Home</a>
+
+<a href="menu.html">🍴 Menu</a>
+
+<a href="/cart">🛒 Cart</a>
+
+</div>
+
+</div>
+
+
+
+
+<div class="header">
+Beverages
+</div>
+
+
+
+<div class="menu-container">
+
+
+
+<div class="card">
+
+<img src="images/coke.jpg">
+
+<h2>Coca Cola</h2>
+
+<p>₹50</p>
+
+<button onclick="addToCart('Coca Cola',50,'images/coke.jpg')">
+Add Cart
+</button>
+
+</div>
+
+
+
+
+<div class="card">
+
+<img src="images/pepsi.jpg">
+
+<h2>Pepsi</h2>
+
+<p>₹50</p>
+
+<button onclick="addToCart('Pepsi',50,'images/pepsi.jpg')">
+Add Cart
+</button>
+
+</div>
+
+
+
+
+<div class="card">
+
+<img src="images/sprite.jpg">
+
+<h2>Sprite</h2>
+
+<p>₹50</p>
+
+<button onclick="addToCart('Sprite',50,'images/sprite.jpg')">
+Add Cart
+</button>
+
+</div>
+
+
+
+
+<div class="card">
+
+<img src="images/coffee.jpg">
+
+<h2>Hot Coffee</h2>
+
+<p>₹80</p>
+
+<button onclick="addToCart('Hot Coffee',80,'images/coffee.jpg')">
+Add Cart
+</button>
+
+</div>
+
+
+
+
+<div class="card">
+
+<img src="images/tea.jpg">
+
+<h2>Tea</h2>
+
+<p>₹40</p>
+
+<button onclick="addToCart('Tea',40,'images/tea.jpg')">
+Add Cart
+</button>
+
+</div>
+
+
+
+
+<div class="card">
+
+<img src="images/vanillamilkshake.jpg">
+
+<h2>Vanilla Milkshake</h2>
+
+<p>₹120</p>
+
+<button onclick="addToCart('Vanilla Milkshake',120,'images/vanillamilkshake.jpg')">
+Add Cart
+</button>
+
+</div>
+
+
+
+
+<div class="card">
+
+<img src="images/milkshake.jpg">
+
+<h2>Chocolate Milkshake</h2>
+
+<p>₹150</p>
+
+<button onclick="addToCart('Chocolate Milkshake',150,'images/milkshake.jpg')">
+Add Cart
+</button>
+
+</div>
+
+
+
+
+<div class="card">
+
+<img src="images/coffee.jpg">
+
+<h2>Cold Coffee</h2>
+
+<p>₹130</p>
+
+<button onclick="addToCart('Cold Coffee',130,'images/coffee.jpg')">
+Add Cart
+</button>
+
+</div>
+
+
+
+
+<div class="card">
+
+<img src="images/lassi.jpg">
+
+<h2>Lassi</h2>
+
+<p>₹90</p>
+
+<button onclick="addToCart('Lassi',90,'images/lassi.jpg')">
+Add Cart
+</button>
+
+</div>
+
+
+
+
+<div class="card">
+
+<img src="images/badamdrink.jpg">
+
+<h2>Badam Milk</h2>
+
+<p>₹140</p>
+
+<button onclick="addToCart('Badam Milk',140,'images/badamdrink.jpg')">
+Add Cart
+</button>
+
+</div>
+
+
+
+</div>
+
+
+</body>
+</html>

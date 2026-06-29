@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Snacks</title>
+
+<style>
+
+body {
+    margin:0;
+    font-family:Arial, sans-serif;
+    background-image:url("images/snacksbg.jpg");
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+
+/* TOP NAVIGATION BAR */
+
+.navbar {
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#ff6600;
+    padding:15px 40px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+}
+
+
+.logo {
+
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+
+}
+
+
+.nav-links a {
+
+    color:white;
+    text-decoration:none;
+    margin-left:30px;
+    font-size:18px;
+    padding:8px 15px;
+    border-radius:20px;
+
+}
+
+
+.nav-links a:hover {
+
+    background:white;
+    color:#ff6600;
+
+}
+
+
+
+/* HEADING */
+
+.heading {
+
+    text-align:center;
+    background:rgba(0,0,0,0.7);
+    color:white;
+    padding:20px;
+    font-size:35px;
+
+}
+
+
+/* SNACK CONTAINER */
+
+.snack-container {
+
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+    padding:40px;
+
+}
+
+
+.snack-card {
+
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0px 5px 15px gray;
+    text-align:center;
+    transition:0.3s;
+
+}
+
+
+.snack-card:hover {
+
+    transform:scale(1.05);
+
+}
+
+
+.snack-card img {
+
+    width:100%;
+    height:180px;
+    object-fit:cover;
+
+}
+
+
+.snack-card h2 {
+
+    margin:10px;
+    color:#333;
+
+}
+
+
+.snack-card p {
+
+    font-size:18px;
+    color:green;
+    font-weight:bold;
+
+}
+
+
+button {
+
+    background:#ff6600;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    margin-bottom:15px;
+    border-radius:20px;
+    cursor:pointer;
+
+}
+
+
+button:hover {
+
+    background:red;
+
+}
+
+
+
+@media(max-width:900px){
+
+.snack-container{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+
+@media(max-width:500px){
+
+.snack-container{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+
+</style>
+
+</head>
+
+<script>
+
+function addToCart(name,price,image)
+{
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+
+cart.push({
+
+name:name,
+price:price,
+image:image
+
+});
+
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+
+alert(name+" added to cart");
+
+}
+
+</script>
+<body>
+
+
+<!-- TOP BAR -->
+
+<div class="navbar">
+
+<div class="logo">
+🍿 SnackZone
+</div>
+
+
+<div class="nav-links">
+
+<a href="home.html">Home</a>
+<a href="menu.html">Menu</a>
+<a href="/cart">Cart 🛒</a>
+
+</div>
+
+</div>
+
+
+
+<div class="heading">
+
+🍿 Delicious Snacks 🍿
+
+</div>
+
+
+
+<div class="snack-container">
+
+
+<div class="snack-card">
+<img src="images/samosa.jpg">
+<h2>Samosa</h2>
+<p>₹30</p>
+<button onclick="addToCart('Samosa',30,'images/samosa.jpg')">
+Order Now
+</button>
+</div>
+
+
+
+<div class="snack-card">
+<img src="images/panipuri.jpg">
+<h2>Pani Puri</h2>
+<p>₹40</p>
+<button onclick="addToCart('Pani Puri',40,'images/panipuri.jpg')">
+Order Now
+</button>
+</div>
+
+
+
+<div class="snack-card">
+<img src="images/vadapav.jpg">
+<h2>Vada Pav</h2>
+<p>₹40</p>
+<button onclick="addToCart('Vada Pav',40,'images/vadapav.jpg')">
+Order Now
+</button>
+</div>
+
+
+
+<div class="snack-card">
+<img src="images/burger.jpg">
+<h2>Veg Burger</h2>
+<p>₹80</p>
+<button onclick="addToCart('Veg Burger',80,'images/burger.jpg')">
+Order Now
+</button>
+</div>
+
+
+
+<div class="snack-card">
+<img src="images/pizza.jpg">
+<h2>Cheese Pizza</h2>
+<p>₹150</p>
+<button onclick="addToCart('Cheese Pizza',150,'images/pizza.jpg')">
+Order Now
+</button>
+</div>
+
+
+
+<div class="snack-card">
+<img src="images/sandwhich.jpg">
+<h2>Sandwich</h2>
+<p>₹70</p>
+<button onclick="addToCart('Sandwich',70,'images/sandwhich.jpg')">
+Order Now
+</button>
+</div>
+
+
+
+<div class="snack-card">
+<img src="images/vegnoodles.jpg">
+<h2>Veg Noodles</h2>
+<p>₹100</p>
+<button onclick="addToCart('Veg Noodles',100,'images/vegnoodles.jpg')">
+Order Now
+</button>
+</div>
+
+
+
+<div class="snack-card">
+<img src="images/frenchfries.jpg">
+<h2>French Fries</h2>
+<p>₹90</p>
+<button onclick="addToCart('French Fries',90,'images/frenchfries.jpg')">
+Order Now
+</button>
+</div>
+
+
+
+<div class="snack-card">
+<img src="images/pakodi.jpg">
+<h2>Pakodi</h2>
+<p>₹50</p>
+<button onclick="addToCart('Pakodi',50,'images/pakodi.jpg')">
+Order Now
+</button>
+</div>
+
+
+
+<div class="snack-card">
+<img src="images/springroll.jpg">
+<h2>Spring Roll</h2>
+<p>₹80</p>
+<button onclick="addToCart('Spring Roll',80,'images/springroll.jpg')">
+Order Now
+</button>
+</div>
+
+
+</div>
+
+
+</body>
+</html>

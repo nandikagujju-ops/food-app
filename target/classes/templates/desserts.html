@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Desserts</title>
+
+<style>
+
+body {
+    margin:0;
+    font-family:Arial,sans-serif;
+    background-image:url("images/deserts.jpg");
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+
+/* Top Navigation */
+
+.navbar{
+
+    height:75px;
+    background:#ff8c00;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 50px;
+
+}
+
+
+.logo{
+
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+
+}
+
+
+.nav-links{
+
+    display:flex;
+    gap:40px;
+
+}
+
+
+.nav-links a{
+
+    color:white;
+    text-decoration:none;
+    font-size:22px;
+    font-weight:bold;
+
+}
+
+
+.nav-links a:hover{
+
+    color:black;
+
+}
+
+
+/* Heading */
+
+.header {
+
+    text-align:center;
+    color:white;
+    font-size:40px;
+    font-weight:bold;
+    padding:25px;
+
+}
+
+
+
+/* Items Grid */
+
+.menu-container {
+
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:20px;
+    padding:30px;
+
+}
+
+
+
+/* Food Cards */
+
+.card {
+
+    background:white;
+    border-radius:15px;
+    text-align:center;
+    overflow:hidden;
+    box-shadow:0px 5px 15px black;
+
+}
+
+
+.card img {
+
+    width:100%;
+    height:150px;
+    object-fit:cover;
+
+}
+
+
+.card h2 {
+
+    color:#d35400;
+    font-size:20px;
+
+}
+
+
+.card p {
+
+    font-size:18px;
+    font-weight:bold;
+
+}
+
+
+button {
+
+    background:#e67e22;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:8px;
+    margin-bottom:15px;
+    cursor:pointer;
+
+}
+
+
+</style>
+
+</head>
+
+<script>
+
+function addToCart(name,price,image)
+{
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+
+cart.push({
+
+name:name,
+price:price,
+image:image
+
+});
+
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+
+alert(name+" added to cart");
+
+}
+
+</script>
+<body>
+
+
+<!-- Top Menu -->
+
+<div class="navbar">
+
+    <div class="logo">
+        🍰 Food App
+    </div>
+
+    <div class="nav-links">
+        <a href="index.html">🏠 Home</a>
+        <a href="menu.html">🍴 Menu</a>
+        <a href="/cart">🛒 Cart</a>
+    </div>
+
+</div>
+
+
+
+<div class="header">
+    Desserts
+</div>
+
+
+
+<div class="menu-container">
+
+
+
+<div class="card">
+<img src="images/gulabjamun.jpg">
+<h2>Gulab Jamun</h2>
+<p>₹80</p>
+<button onclick="addToCart('Gulab Jamun',80,'images/gulabjamun.jpg')">
+Add Cart
+</button>
+</div>
+
+
+
+<div class="card">
+<img src="images/icecream.jpg">
+<h2>Ice Cream</h2>
+<p>₹100</p>
+<button onclick="addToCart('Ice Cream',100,'images/icecream.jpg')">
+Add Cart
+</button>
+</div>
+
+
+
+<div class="card">
+<img src="images/chocolatecake.jpg">
+<h2>Chocolate Cake</h2>
+<p>₹250</p>
+<button onclick="addToCart('Chocolate Cake',250,'images/chocolatecake.jpg')">
+Add Cart
+</button>
+</div>
+
+
+
+<div class="card">
+<img src="images/chocolatebrownie.jpg">
+<h2>Chocolate Brownie</h2>
+<p>₹180</p>
+<button onclick="addToCart('Chocolate Brownie',180,'images/chocolatebrownie.jpg')">
+Add Cart
+</button>
+</div>
+
+
+
+<div class="card">
+<img src="images/rasagulla.jpg">
+<h2>Rasgulla</h2>
+<p>₹90</p>
+<button onclick="addToCart('Rasgulla',90,'images/rasagulla.jpg')">
+Add Cart
+</button>
+</div>
+
+
+
+
+<div class="card">
+<img src="images/jalebi.jpg">
+<h2>Jalebi</h2>
+<p>₹100</p>
+<button onclick="addToCart('Jalebi',100,'images/jalebi.jpg')">
+Add Cart
+</button>
+</div>
+
+
+
+<div class="card">
+<img src="images/kheer.jpg">
+<h2>Kheer</h2>
+<p>₹120</p>
+<button onclick="addToCart('Kheer',120,'images/kheer.jpg')">
+Add Cart
+</button>
+</div>
+
+
+
+<div class="card">
+<img src="images/falooda.jpg">
+<h2>Falooda</h2>
+<p>₹150</p>
+<button onclick="addToCart('Falooda',150,'images/falooda.jpg')">
+Add Cart
+</button>
+</div>
+
+
+
+<div class="card">
+<img src="images/laddu.jpg">
+<h2>Laddu</h2>
+<p>₹70</p>
+<button onclick="addToCart('Laddu',70,'images/laddu.jpg')">
+Add Cart
+</button>
+</div>
+
+
+
+<div class="card">
+<img src="images/cheesecake.jpg">
+<h2>Cheese Cake</h2>
+<p>₹300</p>
+<button onclick="addToCart('Cheese Cake',300,'images/cheesecake.jpg')">
+Add Cart
+</button>
+</div>
+
+
+
+</div>
+
+
+</body>
+</html>

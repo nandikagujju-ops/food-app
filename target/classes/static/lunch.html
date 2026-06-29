@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lunch Menu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+
+body{
+
+background-image:
+linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+url("images/lunch.jpg");
+
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+
+}
+
+
+nav{
+
+background:#ff6b00;
+padding:18px 50px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+}
+
+
+nav h2{
+
+color:white;
+font-size:30px;
+
+}
+
+
+nav a{
+
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-size:18px;
+font-weight:bold;
+
+}
+
+
+nav a:hover{
+
+color:yellow;
+
+}
+
+
+.title{
+
+text-align:center;
+color:white;
+font-size:45px;
+margin:40px;
+
+}
+
+
+
+.container{
+
+width:90%;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+padding-bottom:50px;
+
+}
+
+
+
+.card{
+
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 10px 20px rgba(0,0,0,.4);
+transition:.3s;
+
+}
+
+
+.card:hover{
+
+transform:scale(1.05);
+
+}
+
+
+
+.card img{
+
+width:100%;
+height:220px;
+object-fit:cover;
+
+}
+
+
+
+.details{
+
+padding:20px;
+text-align:center;
+
+}
+
+
+
+.details h2{
+
+color:#ff6b00;
+margin-bottom:10px;
+
+}
+
+
+
+.price{
+
+font-size:22px;
+font-weight:bold;
+color:green;
+margin:15px;
+
+}
+
+
+
+button{
+
+background:#ff6b00;
+color:white;
+border:none;
+padding:12px 25px;
+font-size:17px;
+border-radius:8px;
+cursor:pointer;
+
+}
+
+
+
+button:hover{
+
+background:#e65c00;
+
+}
+
+
+</style>
+
+
+<script>
+
+function addToCart(name,price,image)
+{
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+
+cart.push({
+
+name:name,
+price:price,
+image:image
+
+});
+
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+
+alert(name+" added to cart");
+
+}
+
+</script>
+
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+<h2>🍔 Food App</h2>
+
+
+<div>
+
+<a href="index.html">Home</a>
+<a href="menu.html">Menu</a>
+<a href="cart.html">Cart</a>
+
+</div>
+
+
+</nav>
+
+
+
+<h1 class="title">🍛 Lunch Menu</h1>
+
+
+
+<div class="container">
+
+
+
+<div class="card">
+
+<img src="images/vegmeal.jpg">
+
+<div class="details">
+
+<h2>Veg Meals</h2>
+
+<p>Rice, Dal, Curry, Sambar, Rasam, Curd</p>
+
+<div class="price">₹150</div>
+
+<button onclick="addToCart('Veg Meals',150,'images/vegmeal.jpg')">
+Add to Cart
+</button>
+
+</div>
+
+</div>
+
+
+
+
+<div class="card">
+
+<img src="images/southindianmeal.jpg">
+
+<div class="details">
+
+<h2>South Indian Thali</h2>
+
+<p>Complete Traditional Meal</p>
+
+<div class="price">₹180</div>
+
+<button onclick="addToCart('South Indian Thali',180,'images/southindianmeal.jpg')">
+Add to Cart
+</button>
+
+</div>
+
+</div>
+
+
+
+
+<div class="card">
+
+<img src="images/chickenbiryani.jpg">
+
+<div class="details">
+
+<h2>Chicken Biryani</h2>
+
+<p>Hyderabadi Dum Biryani</p>
+
+<div class="price">₹220</div>
+
+<button onclick="addToCart('Chicken Biryani',220,'images/chickenbiryani.jpg')">
+Add to Cart
+</button>
+
+</div>
+
+</div>
+
+
+
+
+<div class="card">
+
+<img src="images/muttonbiryani.jpg">
+
+<div class="details">
+
+<h2>Mutton Biryani</h2>
+
+<p>Spicy Dum Biryani</p>
+
+<div class="price">₹280</div>
+
+<button onclick="addToCart('Mutton Biryani',280,'images/muttonbiryani.jpg')">
+Add to Cart
+</button>
+
+</div>
+
+</div>
+
+
+
+
+<div class="card">
+
+<img src="images/vegfriedrice.jpg">
+
+<div class="details">
+
+<h2>Veg Fried Rice</h2>
+
+<p>Fresh Vegetables & Rice</p>
+
+<div class="price">₹140</div>
+
+<button onclick="addToCart('Veg Fried Rice',140,'images/vegfriedrice.jpg')">
+Add to Cart
+</button>
+
+</div>
+
+</div>
+
+
+
+
+<div class="card">
+
+<img src="images/chickenfriedrice.jpg">
+
+<div class="details">
+
+<h2>Chicken Fried Rice</h2>
+
+<p>Chicken with Fried Rice</p>
+
+<div class="price">₹190</div>
+
+<button onclick="addToCart('Chicken Fried Rice',190,'images/chickenfriedrice.jpg')">
+Add to Cart
+</button>
+
+</div>
+
+</div>
+
+
+
+
+<div class="card">
+
+<img src="images/paneerbuttermasala.jpg">
+
+<div class="details">
+
+<h2>Paneer Butter Masala</h2>
+
+<p>Served with Butter Naan</p>
+
+<div class="price">₹210</div>
+
+<button onclick="addToCart('Paneer Butter Masala',210,'images/paneerbuttermasala.jpg')">
+Add to Cart
+</button>
+
+</div>
+
+</div>
+
+
+
+
+<div class="card">
+
+<img src="images/andhrameal.jpg">
+
+<div class="details">
+
+<h2>Andhra Meals</h2>
+
+<p>Spicy Andhra Special Lunch</p>
+
+<div class="price">₹170</div>
+
+<button onclick="addToCart('Andhra Meals',170,'images/andhrameal.jpg')">
+Add to Cart
+</button>
+
+</div>
+
+</div>
+
+
+
+</div>
+
+
+</body>
+
+</html>

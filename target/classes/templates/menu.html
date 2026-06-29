@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Food App Menu</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background-image:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600");
+
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+
+}
+
+/* Navigation */
+
+nav{
+
+height:80px;
+
+background:#ff6b00;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:0 60px;
+
+box-shadow:0 5px 20px rgba(0,0,0,.3);
+
+position:sticky;
+
+top:0;
+
+z-index:1000;
+
+}
+
+.logo{
+
+font-size:32px;
+
+font-weight:bold;
+
+color:white;
+
+}
+
+nav ul{
+
+display:flex;
+
+list-style:none;
+
+}
+
+nav ul li{
+
+margin-left:30px;
+
+}
+
+nav ul li a{
+
+color:white;
+
+text-decoration:none;
+
+font-size:18px;
+
+font-weight:600;
+
+transition:.3s;
+
+}
+
+nav ul li a:hover{
+
+color:yellow;
+
+}
+
+/* Hero */
+
+.hero{
+
+text-align:center;
+
+padding:80px 20px;
+
+color:white;
+
+}
+
+.hero h1{
+
+font-size:60px;
+
+margin-bottom:15px;
+
+}
+
+.hero p{
+
+font-size:24px;
+
+margin-bottom:30px;
+
+}
+
+.search-box{
+
+display:flex;
+
+justify-content:center;
+
+}
+
+.search-box input{
+
+width:500px;
+
+padding:15px;
+
+border:none;
+
+font-size:18px;
+
+border-radius:8px 0 0 8px;
+
+outline:none;
+
+}
+
+.search-box button{
+
+padding:15px 30px;
+
+border:none;
+
+background:#ff6b00;
+
+color:white;
+
+font-size:18px;
+
+border-radius:0 8px 8px 0;
+
+cursor:pointer;
+
+}
+
+.search-box button:hover{
+
+background:#e65c00;
+
+}
+
+/* Category Cards */
+
+.container{
+
+width:90%;
+
+margin:auto;
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+gap:30px;
+
+padding:60px 0;
+
+}
+
+.card{
+
+background:white;
+
+border-radius:15px;
+
+overflow:hidden;
+
+box-shadow:0 10px 20px rgba(0,0,0,.25);
+
+transition:.4s;
+
+}
+
+.card:hover{
+
+transform:translateY(-10px);
+
+}
+
+.card img{
+
+width:100%;
+
+height:220px;
+
+object-fit:cover;
+
+}
+
+.card-content{
+
+padding:20px;
+
+text-align:center;
+
+}
+
+.card-content h2{
+
+color:#ff6b00;
+
+margin-bottom:10px;
+
+}
+
+.card-content p{
+
+font-size:17px;
+
+color:#555;
+
+margin-bottom:20px;
+
+}
+
+.btn{
+
+background:#ff6b00;
+
+padding:12px 25px;
+
+border:none;
+
+color:white;
+
+font-size:18px;
+
+border-radius:8px;
+
+cursor:pointer;
+
+}
+
+.btn:hover{
+
+background:#e65c00;
+
+}
+
+.section-title{
+
+text-align:center;
+
+color:white;
+
+font-size:42px;
+
+margin-top:20px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">🍔 Food App</div>
+
+<ul>
+
+<li><a href="/">Home</a></li>
+
+<li><a href="/menu">Menu</a></li>
+
+<li><a href="/cart">Cart</a></li>
+
+<li><a href="/login">Login</a></li>
+
+<li><a href="/register">Register</a></li>
+
+</ul>
+
+</nav>
+
+<div class="hero">
+
+<h1>Welcome to Food Paradise</h1>
+
+<p>Delicious Food Delivered Fresh To Your Doorstep</p>
+
+<div class="search-box">
+
+<input type="text" placeholder="Search your favourite food...">
+
+<button>Search</button>
+
+</div>
+
+</div>
+
+<h1 class="section-title">🍽 Explore Our Menu</h1>
+
+<div class="container">
+    <!-- ================= TIFFINS ================= -->
+
+<div class="card">
+
+<img src="images/tiffin.jpg">
+<div class="card-content">
+
+<h2>🥞 Tiffins</h2>
+
+<p>Idli • Vada • Plain Dosa • Masala Dosa • Mysore Dosa • Onion Dosa • Poori • Upma • Pongal • Pesarattu</p>
+
+<a href="/tiffins">
+    <button class="btn">View Menu</button>
+</a>
+
+</div>
+
+</div>
+
+<!-- ================= LUNCH ================= -->
+
+<div class="card">
+
+<img src="images/lunch.jpg">
+<div class="card-content">
+
+<h2>🍛 Lunch</h2>
+
+<p>Veg Meals • Andhra Meals • Veg Thali • South Indian Meals • Chicken Biryani • Mutton Biryani • Veg Biryani</p>
+
+<a href="/lunch">
+    <button class="btn">View Menu</button>
+</a>
+
+</div>
+
+</div>
+
+<!-- ================= DINNER ================= -->
+
+<div class="card">
+
+<img src="images/dinner.jpg">
+<div class="card-content">
+
+<h2>🍲 Dinner</h2>
+
+<p>Butter Naan • Garlic Naan • Chapati • Roti • Paneer Curry • Fried Rice • Noodles</p>
+
+<a href="/dinner">
+    <button class="btn">View Menu</button>
+</a>
+
+</div>
+
+</div>
+
+<!-- ================= FAST FOOD ================= -->
+
+<div class="card">
+
+<img src="images/fastfood.jpg">
+<div class="card-content">
+
+<h2>🍕 Fast Food</h2>
+
+<p>Pizza • Burger • French Fries • Pasta • Sandwich • Momos • Shawarma</p>
+
+<a href="/fastfood">
+    <button class="btn">View Menu</button>
+</a>
+
+</div>
+
+</div>
+
+<!-- ================= SNACKS ================= -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800">
+
+<div class="card-content">
+
+<h2>🌮 Snacks</h2>
+
+<p>Samosa • Veg Puff • Egg Puff • Spring Rolls • Pakoda • Cutlet • Nuggets</p>
+
+<a href="/snacks">
+    <button class="btn">View Menu</button>
+</a>
+
+</div>
+
+</div>
+
+<!-- ================= STARTERS ================= -->
+
+<div class="card">
+
+<img src="images/staters.jpg">
+<div class="card-content">
+
+<h2>🥗 Starters</h2>
+
+<p>Paneer Tikka • Chicken 65 • Chilli Chicken • Gobi Manchurian • Kebabs</p>
+
+<a href="/starters">
+    <button class="btn">View Menu</button>
+</a>
+
+</div>
+
+</div><!-- ================= DESSERTS ================= -->
+
+<div class="card">
+
+<img src="images/desserts.jpg">
+
+<div class="card-content">
+
+<h2>🍨 Desserts</h2>
+
+<p>Ice Cream • Chocolate Cake • Brownie • Pastry • Falooda • Fruit Salad • Pudding</p>
+
+<a href="/desserts">
+    <button class="btn">View Menu</button>
+</a>
+
+</div>
+
+</div>
+
+<!-- ================= SWEETS ================= -->
+
+<div class="card">
+
+<img src="images/sweets.jpg">
+
+<div class="card-content">
+
+<h2>🍬 Sweets</h2>
+
+<p>Gulab Jamun • Rasgulla • Jalebi • Laddu • Mysore Pak • Kaju Katli • Rasmalai</p>
+
+<a href="/sweets">
+    <button class="btn">View Menu</button>
+</a>
+
+</div>
+
+</div>
+
+<!-- ================= JUICES ================= -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?w=800">
+
+<div class="card-content">
+
+<h2>🥤 Fresh Juices</h2>
+
+<p>Mango • Apple • Orange • Pineapple • Watermelon • Grape • Mixed Fruit Juice</p>
+
+<a href="/juices">
+    <button class="btn">View Menu</button>
+</a>
+
+</div>
+
+</div>
+
+<!-- ================= BEVERAGES ================= -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800">
+
+<div class="card-content">
+
+<h2>☕ Beverages</h2>
+
+<p>Tea • Coffee • Cappuccino • Latte • Green Tea • Milkshake • Hot Chocolate</p>
+
+<a href="/beverages">
+    <button class="btn">View Menu</button>
+</a>
+
+</div>
+
+</div>
+
+<!-- ================= SOFT DRINKS ================= -->
+
+<div class="card">
+
+<img src="images/chocolates.jpg">
+
+<div class="card-content">
+
+<h2>🥤 Chocolates</h2>
+
+<p>• munch • perk • dairymilk • kitkat</p>
+
+<a href="/chocolates">
+    <button class="btn">View Menu</button>
+</a>
+
+</div>
+
+</div>
+

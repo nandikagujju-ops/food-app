@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Order Success</title>
+
+<style>
+
+body{
+
+    margin:0;
+    font-family:Arial,sans-serif;
+
+    background-image:url("images/successbg.jpg");
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+}
+
+
+
+/* Navbar */
+
+.navbar{
+
+    height:75px;
+    background:#ff8c00;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 50px;
+
+}
+
+
+.logo{
+
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+
+}
+
+
+.nav-links{
+
+    display:flex;
+    gap:40px;
+
+}
+
+
+.nav-links a{
+
+    color:white;
+    text-decoration:none;
+
+    font-size:22px;
+    font-weight:bold;
+
+}
+
+
+.nav-links a:hover{
+
+    color:black;
+
+}
+
+
+
+/* Success Box */
+
+
+.success-box{
+
+    width:450px;
+
+    background:white;
+
+    margin:100px auto;
+
+    padding:40px;
+
+    text-align:center;
+
+    border-radius:20px;
+
+    box-shadow:0px 5px 20px black;
+
+}
+
+
+
+.success-box h1{
+
+    color:green;
+
+    font-size:35px;
+
+}
+
+
+
+.success-box p{
+
+    font-size:20px;
+
+    color:#333;
+
+    margin:20px;
+
+}
+
+
+
+button{
+
+    background:#ff8c00;
+
+    color:white;
+
+    border:none;
+
+    padding:15px 30px;
+
+    font-size:18px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+}
+
+
+
+button:hover{
+
+    background:#e65c00;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+
+<div class="navbar">
+
+
+<div class="logo">
+
+🍔 Food App
+
+</div>
+
+
+<div class="nav-links">
+
+<a href="index.html">🏠 Home</a>
+
+<a href="menu.html">🍴 Menu</a>
+
+<a href="/cart">🛒 Cart</a>
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="success-box">
+
+
+<h1>
+
+🎉 Order Placed Successfully!
+
+</h1>
+
+
+
+<p>
+
+Thank you for ordering from Food App.
+
+</p>
+
+
+<p>
+
+Your delicious food will be delivered soon 🍕🍔
+
+</p>
+
+
+
+<button onclick="goHome()">
+
+Back To Home
+
+</button>
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+function goHome()
+
+{
+
+window.location.href="index.html";
+
+}
+
+
+</script>
+
+
+
+
+</body>
+
+</html>

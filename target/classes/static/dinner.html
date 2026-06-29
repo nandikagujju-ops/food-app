@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dinner Menu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+url("https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?w=1600");
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+}
+
+
+nav{
+background:#ff6b00;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 50px;
+}
+
+
+nav h2{
+color:white;
+font-size:30px;
+}
+
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-size:18px;
+font-weight:bold;
+}
+
+
+.title{
+text-align:center;
+color:white;
+font-size:45px;
+margin:40px 0;
+}
+
+
+
+.container{
+width:90%;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+padding-bottom:50px;
+}
+
+
+
+.card{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 10px 20px rgba(0,0,0,.4);
+}
+
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+
+
+.details{
+padding:20px;
+text-align:center;
+}
+
+
+
+.details h2{
+color:#ff6b00;
+margin-bottom:10px;
+}
+
+
+
+.price{
+font-size:22px;
+font-weight:bold;
+color:green;
+margin:15px;
+}
+
+
+
+button{
+background:#ff6b00;
+color:white;
+border:none;
+padding:12px 25px;
+font-size:17px;
+border-radius:8px;
+cursor:pointer;
+}
+
+
+button:hover{
+background:#e65c00;
+}
+
+</style>
+
+
+<script>
+
+function addToCart(name,price,image)
+{
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+
+cart.push({
+
+name:name,
+price:price,
+image:image
+
+});
+
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+
+alert(name+" added to cart");
+
+}
+
+</script>
+
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+<h2>🍔 Food App</h2>
+
+
+<div>
+
+<a href="/">Home</a>
+<a href="/menu">Menu</a>
+<a href="/cart">Cart</a>
+
+</div>
+
+
+</nav>
+
+
+<h1 class="title">
+🍽 Dinner Menu
+</h1>
+
+
+<div class="container">
+    <!-- Part 2 Dinner Items -->
+
+
+<div class="card">
+<img src="images/muttonbiryani.jpg">
+<div class="details">
+<h2>Mutton Biryani</h2>
+<p>Spicy Hyderabadi Mutton Biryani</p>
+<div class="price">₹350</div>
+<button onclick="addToCart('Mutton Biryani',350,'images/muttonbiryani.jpg')">
+Add to Cart
+</button>
+</div>
+</div>
+
+
+
+<div class="card">
+<img src="images/chickenbiryani.jpg">
+<div class="details">
+<h2>Chicken Biryani</h2>
+<p>Special Chicken Dum Biryani</p>
+<div class="price">₹280</div>
+<button onclick="addToCart('Chicken Biryani',280,'images/chickenbiryani.jpg')">
+Add to Cart
+</button>
+</div>
+</div>
+
+
+
+<div class="card">
+<img src="images/fishcurry.jpg">
+<div class="details">
+<h2>Fish Curry</h2>
+<p>Traditional Andhra Fish Curry</p>
+<div class="price">₹260</div>
+<button onclick="addToCart('Fish Curry',260,'images/fishcurry.jpg')">
+Add to Cart
+</button>
+</div>
+</div>
+
+
+
+<div class="card">
+<img src="images/prawncurry.jpg">
+<div class="details">
+<h2>Prawn Curry</h2>
+<p>Spicy Prawn Curry</p>
+<div class="price">₹320</div>
+<button onclick="addToCart('Prawn Curry',320,'images/prawncurry.jpg')">
+Add to Cart
+</button>
+</div>
+</div>
+
+
+
+<div class="card">
+<img src="images/chickentikka.jpg">
+<div class="details">
+<h2>Chicken Tikka Masala</h2>
+<p>Creamy Chicken Tikka Gravy</p>
+<div class="price">₹280</div>
+<button onclick="addToCart('Chicken Tikka Masala',280,'images/chickentikka.jpg')">
+Add to Cart
+</button>
+</div>
+</div>
+
+
+
+<div class="card">
+<img src="images/mushroommasala.jpg">
+<div class="details">
+<h2>Mushroom Masala</h2>
+<p>Spicy Mushroom Curry</p>
+<div class="price">₹180</div>
+<button onclick="addToCart('Mushroom Masala',180,'images/mushroommasala.jpg')">
+Add to Cart
+</button>
+</div>
+</div>
+
+
+
+<div class="card">
+<img src="images/vegkurma.jpg">
+<div class="details">
+<h2>Veg Kurma</h2>
+<p>Mixed Vegetable Kurma</p>
+<div class="price">₹160</div>
+<button onclick="addToCart('Veg Kurma',160,'images/vegkurma.jpg')">
+Add to Cart
+</button>
+</div>
+</div>
+
+
+
+<div class="card">
+<img src="images/cholebhature.jpg">
+<div class="details">
+<h2>Chole Bhature</h2>
+<p>Punjabi Style Chole Bhature</p>
+<div class="price">₹150</div>
+<button onclick="addToCart('Chole Bhature',150,'images/cholebhature.jpg')">
+Add to Cart
+</button>
+</div>
+</div>
+
+
+
+<div class="card">
+<img src="images/tandoorichicken.jpg">
+<div class="details">
+<h2>Tandoori Chicken</h2>
+<p>Roasted Spicy Chicken</p>
+<div class="price">₹300</div>
+<button onclick="addToCart('Tandoori Chicken',300,'images/tandoorichicken.jpg')">
+Add to Cart
+</button>
+</div>
+</div>
+
+
+
+<div class="card">
+<img src="images/kadai_paneer.jpg">
+<div class="details">
+<h2>Kadai Paneer</h2>
+<p>Paneer with Kadai Masala</p>
+<div class="price">₹230</div>
+<button onclick="addToCart('Kadai Paneer',230,'images/kadai_paneer.jpg')">
+Add to Cart
+</button>
+</div>
+</div>

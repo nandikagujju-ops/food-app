@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Juices</title>
+
+<style>
+
+body {
+    margin:0;
+    font-family:Arial,sans-serif;
+    background-image:url("images/juice.jpg");
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+
+/* Top Navigation */
+
+.navbar{
+
+    height:75px;
+    background:#ff8c00;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 50px;
+
+}
+
+
+.logo{
+
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+
+}
+
+
+.nav-links{
+
+    display:flex;
+    gap:40px;
+
+}
+
+
+.nav-links a{
+
+    color:white;
+    text-decoration:none;
+    font-size:22px;
+    font-weight:bold;
+
+}
+
+
+.nav-links a:hover{
+
+    color:black;
+
+}
+
+
+/* Heading */
+
+.header {
+
+    text-align:center;
+    color:white;
+    font-size:40px;
+    font-weight:bold;
+    padding:25px;
+
+}
+
+
+
+/* Items Grid */
+
+.menu-container {
+
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:20px;
+    padding:30px;
+
+}
+
+
+
+/* Juice Cards */
+
+.card {
+
+    background:white;
+    border-radius:15px;
+    text-align:center;
+    overflow:hidden;
+    box-shadow:0px 5px 15px black;
+
+}
+
+
+.card img {
+
+    width:100%;
+    height:150px;
+    object-fit:cover;
+
+}
+
+
+.card h2 {
+
+    color:#d35400;
+    font-size:20px;
+
+}
+
+
+.card p {
+
+    font-size:18px;
+    font-weight:bold;
+
+}
+
+
+button {
+
+    background:#e67e22;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:8px;
+    margin-bottom:15px;
+    cursor:pointer;
+
+}
+
+
+</style>
+
+</head>
+<script>
+
+function addToCart(name,price,image)
+{
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+
+cart.push({
+
+name:name,
+price:price,
+image:image
+
+});
+
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+
+alert(name+" added to cart");
+
+}
+
+</script>
+
+<body>
+
+
+<!-- Top Menu -->
+
+<div class="navbar">
+
+    <div class="logo">
+        🥤 Food App
+    </div>
+
+    <div class="nav-links">
+        <a href="index.html">🏠 Home</a>
+        <a href="menu.html">🍴 Menu</a>
+        <a href="/cart">🛒 Cart</a>
+    </div>
+
+</div>
+
+
+
+<div class="header">
+    Juices
+</div>
+
+
+
+<div class="menu-container">
+
+
+
+<div class="card">
+<img src="images/mangojuice.jpg">
+<h2>Mango Juice</h2>
+<p>₹100</p>
+<button onclick="addToCart('Mango Juice',100,'images/mangojuice.jpg')">
+Add Cart
+</button>
+</div>
+
+
+
+<div class="card">
+<img src="images/orange.jpg">
+<h2>Orange Juice</h2>
+<p>₹90</p>
+<button onclick="addToCart('Orange Juice',80,'images/orangejuice.jpg')">
+Add Cart
+</button>
+</div>
+
+
+
+<div class="card">
+<img src="images/apple.jpg">
+<h2>Apple Juice</h2>
+<p>₹120</p>
+<button onclick="addToCart('Apple Juice',120,'images/applejuice.jpg')">
+Add Cart
+</button>
+</div>
+
+
+
+<div class="card">
+<img src="images/watermelonjuice.jpg">
+<h2>Watermelon Juice</h2>
+<p>₹80</p>
+<button onclick="addToCart('Watermelon Juice',70,'images/watermelonjuice.jpg')">
+Add Cart
+</button>
+</div>
+
+
+
+<div class="card">
+<img src="images/pineapple.jpg">
+<h2>Pineapple Juice</h2>
+<p>₹100</p>
+<button onclick="addToCart('Pineapple Juice',90,'images/pineapplejuice.jpg')">
+Add Cart
+</button>
+</div>
+
+
+
+<div class="card">
+<img src="images/grapejuice.jpg">
+<h2>Grapes Juice</h2>
+<p>₹110</p>
+<button onclick="addToCart('Grape Juice',80,'images/grapejuice.jpg')">
+Add Cart
+</button>
+</div>
+
+
+
+<div class="card">
+<img src="images/strawberryjuice.jpg">
+<h2>Strawberry Juice</h2>
+<p>₹150</p>
+<button onclick="addToCart('Strawberry Juice',130,'images/strawberryjuice.jpg')">
+Add Cart
+</button>
+</div>
+
+
+<div class="card">
+<img src="images/pomegranatejuice.jpg">
+<h2>Pomegranate Juice</h2>
+<p>₹140</p>
+<button onclick="addToCart('Pomegranate Juice',150,'images/pomegranatejuice.jpg')">
+Add Cart
+</button>
+</div>
+
+
+
+<div class="card">
+<img src="images/lemonjuice.jpg">
+<h2>Lemon Juice</h2>
+<p>₹60</p>
+<button onclick="addToCart('Lemon Juice',50,'images/lemonjuice.jpg')">
+Add Cart
+</button>
+</div>
+
+
+
+</div>
+
+
+</body>
+</html>

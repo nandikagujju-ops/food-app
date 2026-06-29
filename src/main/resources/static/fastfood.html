@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fast Food Menu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+url("https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1600");
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+}
+
+nav{
+background:#ff6b00;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 50px;
+}
+
+nav h2{
+color:white;
+font-size:30px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-size:18px;
+font-weight:bold;
+}
+
+nav a:hover{
+color:yellow;
+}
+
+.title{
+text-align:center;
+color:white;
+font-size:45px;
+margin:40px 0;
+}
+
+.container{
+width:90%;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+padding-bottom:50px;
+}
+
+.card{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 10px 20px rgba(0,0,0,.4);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.details{
+padding:20px;
+text-align:center;
+}
+
+.details h2{
+color:#ff6b00;
+margin-bottom:10px;
+}
+
+.details p{
+color:#555;
+}
+
+.price{
+font-size:22px;
+font-weight:bold;
+color:green;
+margin:15px;
+}
+
+button{
+background:#ff6b00;
+color:white;
+border:none;
+padding:12px 25px;
+font-size:17px;
+border-radius:8px;
+cursor:pointer;
+}
+
+button:hover{
+background:#e65c00;
+}
+
+</style>
+
+</head>
+<script>
+
+function addToCart(name,price,image)
+{
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+
+cart.push({
+
+name:name,
+price:price,
+image:image
+
+});
+
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+
+alert(name+" added to cart");
+
+}
+
+</script>
+<body>
+
+<nav>
+
+<h2>🍔 Food App</h2>
+
+<div>
+<a href="/">Home</a>
+<a href="/menu">Menu</a>
+<a href="/cart">Cart</a>
+</div>
+
+</nav>
+
+<h1 class="title">🍕 Fast Food Menu</h1>
+
+<div class="container">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800">
+<div class="details">
+<h2>Veg Burger</h2>
+<p>Cheesy Veg Burger</p>
+<div class="price">₹120</div>
+<button onclick="addToCart('Veg Burger',120,'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800')">
+Add to Cart
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800">
+<div class="details">
+<h2>Margherita Pizza</h2>
+<p>Cheese Loaded Pizza</p>
+<div class="price">₹249</div>
+<button onclick="addToCart('Margherita Pizza',249,'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800')">
+Add to Cart
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=800">
+<div class="details">
+<h2>Chicken Burger</h2>
+<p>Grilled Chicken Burger</p>
+<div class="price">₹180</div>
+<button onclick="addToCart('Chicken Burger',180,'https://images.unsplash.com/photo-1550547660-d9450f859349?w=800')">
+Add to Cart
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="images/frenchfries.jpg">
+<div class="details">
+<h2>French Fries</h2>
+<p>Crispy Salted Fries</p>
+<div class="price">₹99</div>
+<button onclick="addToCart('French Fries',99,'images/frenchfries.jpg')">
+Add to Cart
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.pexels.com/photos/1600711/pexels-photo-1600711.jpeg" alt="Veg Sandwich">
+<div class="details">
+<h2>Veg Sandwich</h2>
+<p>Loaded Vegetable Sandwich</p>
+<div class="price">₹140</div>
+<button onclick="addToCart('Veg Sandwich',140,'https://images.pexels.com/photos/1600711/pexels-photo-1600711.jpeg')">
+Add to Cart
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="images/chickenshawarma.jpg">
+<div class="details">
+<h2>Chicken Shawarma</h2>
+<p>Arabic Style Shawarma</p>
+<div class="price">₹180</div>
+<button onclick="addToCart('Chicken Shawarma',180,'images/chickenshawarma.jpg')">
+Add to Cart
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="images/vegmomos.jpg">
+<div class="details">
+<h2>Veg Momos</h2>
+<p>Steamed Veg Momos</p>
+<div class="price">₹120</div>
+<button onclick="addToCart('Veg Momos',120,'images/vegmomos.jpg')">
+Add to Cart
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="images/chickenmomos.jpg">
+<div class="details">
+<h2>Chicken Momos</h2>
+<p>Steamed Chicken Momos</p>
+<div class="price">₹150</div>
+<button onclick="addToCart('Chicken Momos',150,'images/chickenmomos.jpg')">
+Add to Cart
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="images/whitesauce.jpg">
+<div class="details">
+<h2>White Sauce Pasta</h2>
+<p>Creamy Italian Pasta</p>
+<div class="price">₹220</div>
+<button onclick="addToCart('White Sauce Pasta',220,'images/whitesauce.jpg')">
+Add to Cart
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="images/cheesegarlicbread.jpg">
+<div class="details">
+<h2>Cheese Garlic Bread</h2>
+<p>Loaded Cheese Garlic Bread</p>
+<div class="price">₹170</div>
+<button onclick="addToCart('Cheese Garlic Bread',170,'images/cheesegarlicbread.jpg')">
+Add to Cart
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="images/veghotdog.jpg">
+<div class="details">
+<h2>Hot Dog</h2>
+<p>American Style Hot Dog</p>
+<div class="price">₹160</div>
+<button onclick="addToCart('Hot Dog',160,'images/veghotdog.jpg')">
+Add to Cart
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800">
+<div class="details">
+<h2>Farmhouse Pizza</h2>
+<p>Loaded Veg Pizza</p>
+<div class="price">₹349</div>
+<button onclick="addToCart('Farmhouse Pizza',349,'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800')">
+Add to Cart
+</button>
+</div>
+</div>
+
+</div>
+
+</body>
+</html>
